@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Build outputs
+dist/
+build/
+
+# Database and uploaded files
+*.sqlite3
+*.db
+attendance-backend/face_data/
+*.xlsx
+*.docx
+
+# OS files
+.DS_Store
+Thumbs.db

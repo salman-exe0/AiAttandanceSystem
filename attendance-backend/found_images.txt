@@ -1,0 +1,2 @@
+..\attendance-frontend\public\mockup.png
+..\attendance-frontend\src\assets\hero.png
