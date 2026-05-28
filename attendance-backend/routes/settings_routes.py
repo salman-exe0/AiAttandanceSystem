@@ -4,8 +4,9 @@ from models.db import db
 from flask_jwt_extended import jwt_required, get_jwt
 
 settings_bp = Blueprint('settings', __name__)
+settings_bp.strict_slashes = False
 
-@settings_bp.route('/', methods=['GET'])
+@settings_bp.route('', methods=['GET'])
 def get_settings():
     settings = GlobalSettings.query.first()
     if not settings:
@@ -19,7 +20,7 @@ def get_settings():
         "theme_primary_color": settings.theme_primary_color
     }), 200
 
-@settings_bp.route('/', methods=['PUT'])
+@settings_bp.route('', methods=['PUT'])
 @jwt_required()
 def update_settings():
     claims = get_jwt()
