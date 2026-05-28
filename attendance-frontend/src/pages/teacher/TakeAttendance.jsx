@@ -133,6 +133,11 @@ const TakeAttendance = () => {
             });
           }
         });
+      } else if (res.data.message === "No students enrolled yet") {
+        if (!notifiedRef.current.has('no_students_enrolled')) {
+          toast.error("No students enrolled yet. Please register a student with a face photo first!", { id: 'enrollment_alert' });
+          notifiedRef.current.add('no_students_enrolled');
+        }
       } else if (res.data.message?.includes('Spoofing')) {
         toast.error(res.data.message, { id: 'spoofing_alert' });
       }
