@@ -41,6 +41,22 @@ const ManageSettings = () => {
     }
   };
 
+  const handleImageUpload = (e, field) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Validate file size (e.g. max 2MB)
+      if (file.size > 2 * 1024 * 1024) {
+        toast.error('File size should be less than 2MB');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFormData(prev => ({ ...prev, [field]: reader.result }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   return (
     <div className="p-8 relative z-10 h-full">
       <div className="max-w-3xl mx-auto space-y-8">
@@ -77,14 +93,24 @@ const ManageSettings = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Logo URL (Optional)</label>
-                <input
-                  type="text"
-                  value={formData.app_logo_url}
-                  onChange={e => setFormData({...formData, app_logo_url: e.target.value})}
-                  className="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none transition-all"
-                  placeholder="https://example.com/logo.png"
-                />
+                <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Logo Image (Optional)</label>
+                <div className="flex items-center space-x-4">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={e => handleImageUpload(e, 'app_logo_url')}
+                    className="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-cyan-500 file:text-black hover:file:bg-cyan-400 cursor-pointer"
+                  />
+                  {formData.app_logo_url && (
+                    <button
+                      type="button"
+                      onClick={() => setFormData(prev => ({...prev, app_logo_url: ''}))}
+                      className="text-red-400 text-xs hover:text-red-300"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
                 {formData.app_logo_url && (
                   <div className="mt-4 p-4 bg-black/30 rounded-xl border border-gray-700 inline-block w-full">
                     <p className="text-xs text-gray-500 mb-2">Logo Preview:</p>
@@ -94,14 +120,24 @@ const ManageSettings = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Favicon URL (Optional)</label>
-                <input
-                  type="text"
-                  value={formData.app_favicon_url}
-                  onChange={e => setFormData({...formData, app_favicon_url: e.target.value})}
-                  className="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-none transition-all"
-                  placeholder="https://example.com/favicon.ico"
-                />
+                <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Favicon Image (Optional)</label>
+                <div className="flex items-center space-x-4">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={e => handleImageUpload(e, 'app_favicon_url')}
+                    className="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-cyan-500 file:text-black hover:file:bg-cyan-400 cursor-pointer"
+                  />
+                  {formData.app_favicon_url && (
+                    <button
+                      type="button"
+                      onClick={() => setFormData(prev => ({...prev, app_favicon_url: ''}))}
+                      className="text-red-400 text-xs hover:text-red-300"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
                 {formData.app_favicon_url && (
                   <div className="mt-4 p-4 bg-black/30 rounded-xl border border-gray-700 inline-block w-full">
                     <p className="text-xs text-gray-500 mb-2">Favicon Preview:</p>
