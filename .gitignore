@@ -21,3 +21,4 @@ attendance-backend/face_data/
 # OS files
 .DS_Store
 Thumbs.db
+.firebase/
